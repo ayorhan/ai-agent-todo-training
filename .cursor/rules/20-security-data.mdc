@@ -1,0 +1,23 @@
+---
+description: Supabase, authentication, authorization, database, and AI output security rules
+globs: "**/*.{ts,tsx,sql}"
+alwaysApply: false
+---
+
+# Security and Data Rules
+
+- Treat authentication and authorization as separate concerns.
+- Read the authenticated user from the trusted Supabase session on the server where possible.
+- Do not trust a client-provided `user_id`.
+- Ensure task queries and mutations are restricted to the authenticated user.
+- Use Supabase Row Level Security as a database-level control; do not rely only on frontend filtering.
+- Never expose or use `SUPABASE_SERVICE_ROLE_KEY` in browser code.
+- Never expose `LLM_API_KEY` in browser code.
+- Do not print secrets, tokens, cookies, full environment values, or sensitive user data in logs.
+- Validate request payloads before database or model calls.
+- Validate LLM output at runtime before displaying, storing, or using it.
+- AI-generated task data must remain editable by the user before it is saved.
+- Handle model timeout, malformed output, and provider failure explicitly.
+- Use least-privilege access for database and external-service operations.
+- Do not weaken or disable RLS to make a feature work.
+- When reviewing a change, check for cross-user data access and secret leakage.

@@ -1,0 +1,21 @@
+---
+description: Next.js App Router and TypeScript implementation standards
+globs: "**/*.{ts,tsx}"
+alwaysApply: false
+---
+
+# Next.js and TypeScript Standards
+
+- Use strict TypeScript. Avoid `any`; use explicit types, generics, or `unknown` with narrowing.
+- Respect the App Router server/client boundary.
+- Prefer Server Components unless browser state, effects, or event handlers require a Client Component.
+- Add `"use client"` only to the smallest component that needs it.
+- Keep secrets and privileged operations on the server.
+- Do not expose server-only environment variables through `NEXT_PUBLIC_` names.
+- Use clear loading, empty, success, and error states for asynchronous UI.
+- Validate external input at the server boundary.
+- Keep route handlers and server actions narrowly scoped.
+- Reuse existing utilities and components before creating duplicates.
+- Avoid unnecessary abstractions for a small training application.
+- Maintain accessible labels, buttons, form feedback, and keyboard behavior.
+- Do not hide runtime errors with broad `try/catch` blocks or silent fallbacks.

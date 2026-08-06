@@ -1,0 +1,33 @@
+---
+description: Core project standards and agent workflow for the AI Agent To Do training app
+globs:
+alwaysApply: true
+---
+
+# Core Project Standards
+
+- Preserve the existing Next.js App Router, TypeScript, Tailwind CSS, Supabase, and Vercel architecture.
+- Inspect the relevant files before making changes.
+- Before implementation, state:
+  1. the goal,
+  2. the files expected to change,
+  3. the main risks,
+  4. the validation steps.
+- Implement one small, independently verifiable task at a time.
+- Do not perform unrelated refactors, formatting sweeps, file renames, or dependency upgrades.
+- Do not add a package unless the task cannot be solved reasonably with the current stack. Explain the need and alternatives first.
+- Keep code identifiers and filenames in English. User-facing interface text may be Turkish.
+- Preserve existing working behavior unless the task explicitly requires a change.
+- Do not run destructive Git, filesystem, database, or deployment commands without explicit approval.
+- Never commit, push, deploy, reset, delete branches, or modify production data unless explicitly requested.
+- Do not claim a task is complete without evidence.
+- After code changes, report:
+  - changed files,
+  - implemented behavior,
+  - known limitations,
+  - validation results.
+- Run the checks appropriate to the change:
+  - `npm run typecheck`
+  - `npm run lint`
+  - `npm run build`
+- If a check fails, report the failure before attempting a broader fix.
