@@ -81,8 +81,8 @@ Eğitimden hemen önce:
 
 ```bash
 git fetch --all
-git switch starter
-git pull origin starter
+git switch demo-starter
+git pull origin demo-starter
 git switch -c live-demo
 ```
 
