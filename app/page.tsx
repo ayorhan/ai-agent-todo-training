@@ -23,6 +23,13 @@ export default function Home() {
           Supabase bağlantı ayarları:{" "}
           <strong>{supabaseConfigured ? "Hazır" : "Eksik"}</strong>
         </div>
+
+        <a
+          href="/login"
+          className="mt-6 inline-flex rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700"
+        >
+          Giriş yap
+        </a>
       </section>
     </main>
   );
