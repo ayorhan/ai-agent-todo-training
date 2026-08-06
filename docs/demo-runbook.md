@@ -2,7 +2,7 @@
 
 ## Eğitim Bilgileri
 
-- Süre: 120 dakika
+- Süre: 120 dakika (55 dakika eğitim + 10 dakika ara + 55 dakika eğitim)
 - Format: Online eğitim ve canlı demo
 - Hedef kitle: Bilgisayar mühendisliği öğrencileri
 - Ana araç: Cursor
@@ -40,7 +40,7 @@ Başarı kriterleri:
 - En az bir hata veya eksik davranış düzeltilir.
 - Typecheck, lint ve build sonuçları gösterilir.
 - Çalışan final uygulama gösterilir.
-- Production deployment süreci açıklanır veya uygulanır.
+- GitHub push sonrası otomatik Vercel deployment süreci gösterilir.
 
 ## 120 Dakikalık Akış
 
@@ -50,11 +50,12 @@ Başarı kriterleri:
 | 10–30 dk | Temel kavramlar | Repository, frontend, backend, API, Git, deployment ve MCP |
 | 30–45 dk | Agentic geliştirme | Coding agent, Cursor modları ve görev tanımlama |
 | 45–55 dk | Demo 1 | Repository analizi ve uygulama planı |
-| 55–80 dk | Demo 2 | Authentication ve temel görev işlemleri |
-| 80–95 dk | Demo 3 | AI ile görev detaylandırma özelliği |
-| 95–105 dk | Demo 4 | Diff inceleme, test ve hata kontrolü |
-| 105–115 dk | Demo 5 | GitHub, build ve Vercel deployment |
-| 115–120 dk | Kapanış | Öğrenilenler ve yazılımcının yeni rolü |
+| 55–65 dk | Ara | 10 dakika |
+| 65–85 dk | Demo 2 | Hazır Supabase bağlantısı üzerinden authentication ve görev işlemleri |
+| 85–100 dk | Demo 3 | AI ile görev detaylandırma özelliği |
+| 100–110 dk | Demo 4 | Diff inceleme, test ve hata kontrolü |
+| 110–117 dk | Demo 5 | GitHub push ve otomatik Vercel deployment |
+| 117–120 dk | Kapanış | Öğrenilenler ve yazılımcının yeni rolü |
 
 ## Demo Öncesi Teknik Durum
 
@@ -64,7 +65,7 @@ Eğitim başlamadan önce:
 - Cursor kullanım kotası kontrol edilmiş olmalı.
 - GitHub hesabı açık olmalı.
 - Supabase projesi çalışıyor olmalı.
-- Vercel projesi çalışıyor olmalı.
+- Vercel projesi GitHub repository'ye bağlı olmalı.
 - LLM API anahtarı aktif olmalı.
 - Final uygulama production ortamında çalışıyor olmalı.
 - İki test kullanıcısı hazır olmalı.
@@ -161,20 +162,36 @@ Agent yanlış analiz üretirse:
 
 ### Süre
 
-25 dakika
+20 dakika
 
 ### Amaç
 
-Onaylanan planın küçük ve kontrol edilebilir adımlarla uygulanmasını göstermek.
+Önceden hazırlanmış Supabase ve authentication altyapısının agent tarafından incelenmesini, eksik bağlantıların tamamlanmasını ve temel görev işlemlerinin küçük adımlarla geliştirilmesini göstermek.
+
+### Önceden Hazırlanacak Altyapı
+
+Eğitimden önce aşağıdakiler hazır olmalı:
+
+- Supabase projesi oluşturulmuş olmalı.
+- Authentication etkinleştirilmiş olmalı.
+- Environment variable'lar hazırlanmış olmalı.
+- Supabase client yardımcı dosyaları bulunmalı.
+- Login arayüzü veya temel authentication dosyaları hazır olmalı.
+- İki test kullanıcısı oluşturulmuş olmalı.
+- `tasks` tablosu ve RLS politikaları hazırlanmış olmalı.
+
+Canlı eğitim sırasında sıfırdan Supabase veya authentication kurulumu yapılmayacak. Agent mevcut bağlantıyı inceleyecek, eksik uygulama katmanını tamamlayacak ve sonucu doğrulayacak.
 
 ### Uygulama Sırası
 
-1. Supabase bağlantısını kontrol et.
-2. Kullanıcı oturumunu doğrula.
-3. Görevleri oturum açmış kullanıcı için listele.
-4. Yeni görev oluştur.
-5. Görevi tamamlandı olarak işaretle.
-6. Kullanıcının yalnızca kendi verisini görebildiğini kontrol et.
+1. Hazır Supabase bağlantısını incele.
+2. Environment variable'ların kullanımını kontrol et.
+3. Önceden hazırlanmış authentication kodunu uygulamaya bağla.
+4. Kullanıcı oturumunu doğrula.
+5. Görevleri oturum açmış kullanıcı için listele.
+6. Yeni görev oluştur.
+7. Görevi tamamlandı olarak işaretle.
+8. Kullanıcının yalnızca kendi verisini görebildiğini kontrol et.
 
 ### Çalışma Kuralı
 
@@ -308,17 +325,26 @@ npm run build
 
 Katılımcılar çalışan kod ile güvenilir kod arasındaki farkı görmeli.
 
-## Demo 5 — GitHub ve Vercel Deployment
+## Demo 5 — GitHub Push ve Otomatik Vercel Deployment
 
 ### Süre
 
-10 dakika
+7 dakika
 
 ### Amaç
 
-Yerel değişikliklerin production ortamına nasıl ulaştığını göstermek.
+Önceden kurulmuş GitHub–Vercel entegrasyonu üzerinden her push işleminin otomatik olarak yeni bir deployment oluşturduğunu göstermek.
 
-### İşlem Akışı
+### Eğitim Öncesi Hazırlık
+
+- GitHub repository Vercel projesine bağlanmış olmalı.
+- `main` branch'i production branch olarak tanımlanmış olmalı.
+- Diğer branch'ler için preview deployment etkin olmalı.
+- Gerekli environment variable'lar Vercel'de tanımlanmış olmalı.
+- En az bir başarılı production deployment bulunmalı.
+- Final uygulama URL'si önceden test edilmiş olmalı.
+
+### Canlı İşlem Akışı
 
 ```bash
 git status
@@ -329,30 +355,40 @@ git push -u origin live-demo
 
 Ardından:
 
-1. GitHub'da commit'i göster.
-2. Vercel deployment sürecini aç.
-3. Build loglarını göster.
-4. Preview deployment'ı aç.
-5. Temel kullanıcı senaryosunu kontrol et.
+1. GitHub'da yeni commit'i göster.
+2. Vercel dashboard'da başlayan deployment'ı göster.
+3. GitHub commit'i ile deployment arasındaki bağlantıyı göster.
+4. Build loglarının temel bölümlerini göster.
+5. Preview deployment URL'sini aç.
+6. Uygulamanın yeni sürümünü doğrula.
 
-### Production Kontrolleri
+### Anlatılacak Noktalar
+
+- Her push yeni bir deployment tetikleyebilir.
+- `main` dışındaki branch'ler preview ortamı oluşturabilir.
+- Production ve preview deployment aynı şey değildir.
+- Build başarısız olduğunda eski çalışan deployment erişilebilir kalabilir.
+- Deployment başarılı görünse bile uygulama manuel olarak kontrol edilmelidir.
+
+### Production ve Preview Kontrolleri
 
 - Sayfa açılıyor mu?
 - Kullanıcı giriş yapabiliyor mu?
 - Görev eklenebiliyor mu?
 - Kullanıcı yalnızca kendi görevlerini görüyor mu?
 - AI özelliği çalışıyor mu?
-- Environment variable'lar tanımlı mı?
+- Environment variable'lar doğru ortamda tanımlı mı?
 - Tarayıcı konsolunda hata var mı?
 
 ### Kurtarma Planı
 
 Canlı deployment başarısız olursa:
 
-1. Build logunu Cursor'a analiz ettir.
-2. Önceden çalışan production uygulamasını göster.
-3. Final branch'in son deployment'ını aç.
-4. Hazır ekran kaydını kullan.
+1. Vercel build logunu aç.
+2. Hata mesajını Cursor'a analiz ettir.
+3. Önceden çalışan production deployment'ı göster.
+4. Final branch'in başarılı deployment'ını aç.
+5. Gerekirse hazır ekran kaydını kullan.
 
 ## Eğitim Sırasında Kullanılacak Kontrol Noktaları
 
@@ -373,7 +409,9 @@ Her önemli agent işlemi sonrasında:
 - Diff içinde yalnızca kritik bölümleri göster.
 - Kodun her satırını açıklamaya çalışma.
 - Deployment 5 dakikadan uzun sürerse çalışan production sürümüne geç.
-- Son 5 dakikayı mutlaka kapanış için ayır.
+- İlk 55 dakikanın sonunda ara ver.
+- Aradan sonra canlı demo bölümüne hazır branch üzerinden devam et.
+- Son 3 dakikayı mutlaka kapanış için ayır.
 
 ## Demo Sonrası Temizlik
 
@@ -389,6 +427,12 @@ Remote demo branch'i artık gerekmiyorsa:
 ```bash
 git push origin --delete live-demo
 ```
+
+## Kararlaştırılan Eğitim Yaklaşımı
+
+- Eğitim yapısı: 55 dakika eğitim + 10 dakika ara + 55 dakika eğitim
+- Authentication yaklaşımı: Önceden hazırlanmış Supabase bağlantısının tamamlanması
+- Deployment yaklaşımı: Önceden kurulmuş GitHub–Vercel entegrasyonu üzerinden canlı push ve otomatik preview deployment
 
 ## Henüz Tamamlanmamış Alanlar
 
