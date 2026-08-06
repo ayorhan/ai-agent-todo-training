@@ -441,8 +441,8 @@ Aşağıdaki alanlar ilgili hazırlık adımlarında güncellenecek:
 - Kullanılacak LLM sağlayıcısı:
 - Kullanılacak model:
 - Supabase proje bilgileri:
-- Production URL:
-- Preview deployment URL:
+- Production URL: https://ai-agent-todo-training.vercel.app
+- Preview deployment URL: https://ai-agent-todo-training-git-live-demo-the-school-of-ai.vercel.app
 - Test kullanıcıları:
 - Mock response yöntemi:
 - Checkpoint commit bilgileri:
