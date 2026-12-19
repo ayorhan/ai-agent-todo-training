@@ -1,12 +1,12 @@
 # AI Agent To Do App
 
-Cursor kullanılarak geliştirilecek AI destekli full-stack görev yönetimi uygulaması.
+An educational full-stack task-management application for teaching university students how to develop software with an AI coding agent using Cursor.
 
-## Eğitim Amacı
+## Learning purpose
 
-Bu repository, üniversite öğrencilerine AI coding agent ile yazılım geliştirme sürecini göstermek için hazırlanmıştır.
+This repository is a teaching example for working through application development with an AI coding agent. It is separate from my enterprise products and the internal workplace-agent evaluation harness.
 
-## Teknoloji Yığını
+## Technology stack
 
 - Next.js
 - TypeScript
@@ -15,30 +15,36 @@ Bu repository, üniversite öğrencilerine AI coding agent ile yazılım gelişt
 - Cursor
 - Vercel
 
-## Yerel Kurulum
+## Local setup
 
-1. Bağımlılıkları kurun:
+1. Install dependencies:
 
+   ```sh
    npm install
+   ```
 
-2. Environment dosyasını oluşturun:
+2. Create a local environment file and configure the required values:
 
+   ```sh
    cp .env.example .env.local
+   ```
 
-3. Uygulamayı çalıştırın:
+3. Start the development server:
 
+   ```sh
    npm run dev
+   ```
 
-## Kalite Kontrolleri
+## Quality-check commands
 
-- npm run typecheck
-- npm run lint
-- npm run build
+```sh
+npm run typecheck
+npm run lint
+npm run build
+```
 
-## Planlanan Branch Yapısı
+## Planned teaching checkpoints
 
-- starter
-- checkpoint-auth
-- checkpoint-tasks
-- checkpoint-ai
-- main
+The original teaching plan names the following branches: `starter`, `checkpoint-auth`, `checkpoint-tasks`, `checkpoint-ai` and `main`.
+
+These describe the intended learning sequence. Check the repository’s branch list for the checkpoints currently available.
